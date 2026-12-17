@@ -75,9 +75,10 @@
   </article>
 </div></section>
 <section class="band"><div class="wrap">
-  <h2>The problem</h2>
-  <div class="two"><p>With only two satellites, magnetic control is fairly direct. Add a third and every coil affects every other coil, so a force meant for one neighbor disturbs the rest.</p>
-  <p>The method we used gives each pair of satellites its own frequency. Over time, satellites that don’t share a frequency exert almost no average force on each other, so each pair can be controlled separately.</p></div>
+  <h2>The problem and our approach</h2>
+  <div class="two"><p>With only two satellites, magnetic control is fairly direct. Add a third and every coil affects every other coil, so a force meant for one neighbor affects the rest.</p>
+  <div><p>When two coils carry currents at the same frequency, their magnetic fields produce a nonzero average force. When the frequencies differ, the average force over a suitable time period is approximately zero.</p>
+  <p>We use this property by assigning each pair of satellites its own frequency. The current amplitudes at that frequency set the force between that pair, with almost no effect on the others, so each pair can be controlled independently.</p></div></div>
   <h2 style="margin:1.4em 0 .7em">My contributions</h2>
   <ul><li>Developed the one-dimensional testbed, where each unit floats on air tracks so it moves with very little friction</li><li>Programmed the decentralized controller in C/C++ on Arduino Due microcontrollers, so each unit uses only measurements of its neighbors</li><li>Added Kalman filtering, current limits, and integral action to cope with real sensors and amplifiers</li><li>Measured the coil parameters and sensor noise, and used them to build a MATLAB simulation of the testbed</li></ul>
   <p>Ajin Sunny designed the power electronics and the initial testbed, which I then developed further. The work was advised by Dr. Jesse B. Hoagg and Dr. T. Michael Seigler.</p>
