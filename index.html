@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sumit Kamat, controls engineer</title>
+<meta name="description" content="Controls engineer and researcher: optimal, safety-critical and embedded control, robotics projects, and publications.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=STIX+Two+Text:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Sumit Suryakant Kamat</a>
+  <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a></nav>
+</div></header>
+<main>
+<style>
+.hero{padding-top:clamp(20px,3vw,36px)}.hero figure{padding-bottom:clamp(28px,5vw,56px)}.hero figcaption,.hero .pp{margin-inline:calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px))}
+.job{margin-top:clamp(48px,7vw,88px)}.job h3{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:.6em}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}.more svg{width:100%;background:#fff;margin-bottom:18px}.more h3{margin-bottom:.5em}
+.tools{font-size:.95rem;color:var(--soft)}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 24px;padding-block:22px;border-top:1px solid var(--rule)}.pub time{font-weight:600;color:var(--blue)}.pub p{margin:.35em 0 0}
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:center}.me img{width:100%;max-width:400px}.me h1{font-size:clamp(2.5rem,4.6vw,3.65rem);margin-bottom:.3em}.me .tag{font-family:"STIX Two Text",Georgia,serif;font-size:clamp(1.2rem,2.1vw,1.45rem);line-height:1.3;max-width:none;margin-bottom:1em}
+@media(max-width:760px){.more,.me{grid-template-columns:minmax(0,1fr)}.more svg{max-width:340px}.me img{max-width:240px}.pub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blue" id="about" style="padding-block:clamp(36px,5vw,68px)"><div class="wrap me">
+  <img src="media/sumit-kamat.jpg" width="640" height="640" alt="Sumit Kamat">
+  <div><h1>Sumit Suryakant Kamat</h1>
+  <p class="tag">I take control ideas from pen and paper to simulation to hardware</p>
+  <p>I’m a controls engineer and researcher at the University of Kentucky. I defended my Ph.D. in Mechanical Engineering in November 2026, advised by Dr. Jesse B. Hoagg. My research is in optimal, safety-critical, and embedded control.</p>
+  <p>I enjoy developing the theory behind a controller as much as getting it to run on real hardware, with its noisy sensors and saturating actuators. In my Ph.D., I developed a control method that enforces collision, speed, and power limits, and demonstrated formation control on a three-satellite testbed. For my master’s, also at Kentucky, I worked on robust control for systems whose models are mostly unknown.</p>
+  <p>I’ve also been a graduate teaching assistant for courses including Control Systems, Mechanical Design, and Engineering Experimentation.</p>
+  <p>I’m looking for roles in robotics, automation, automotive, and medical devices.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn main" href="resume.pdf">Resume (PDF)</a><a class="btn" href="mailto:sumitkmt@gmail.com">sumitkmt@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/sumit-suryakant-kamat/">LinkedIn</a><a class="btn" href="https://scholar.google.com/citations?user=7Ta4Yq4AAAAJ">Google Scholar</a><a class="btn" href="https://github.com/sumit-suryakant-kamat">GitHub</a></div></div>
+</div></section>
+<section class="hero">
+  <figure>
+  <div class="clip"><video src="media/hero.mp4" poster="media/hero.jpg" width="1600" height="666" aria-label="Three coil-carrying units on a track change spacing using magnetic forces" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="exp">Experiment data replayed at 6× speed. The middle unit pulls its left neighbor closer and pushes its right neighbor away at the same time, using only magnetic forces.</figcaption>
+</figure>
+</section>
+<section class="band" id="projects" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Ph.D. research</h2>
+  <article class="side job" style="margin-top:0">
+    <div><h3>Moving satellites with electromagnets instead of propellant</h3>
+    <p>Small satellites carry little propellant, which limits how long they can hold a formation. I worked on an alternative: electromagnetic coils driven by a sum of sinusoidal currents that let satellites push and pull on one another. This method is called Electromagnetic Formation Flying (EMFF) using Alternating Magnetic Field Forces (AMFF).</p>
+    <p>To our knowledge, our lab demonstration was the first of this method with three satellites.</p>
+    <p class="tools">Arduino Due, C/C++, Kalman filtering, PID, MATLAB, Autodesk Fusion</p>
+    <a class="btn" href="testbed.html">Testbed and experiments</a></div>
+    <figure>
+  <div class="clip"><video src="media/how-emff-works.mp4" poster="media/how-emff-works.jpg" width="900" height="676" aria-label="Two satellites, each with three coils, and the magnetic field lines between them" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Each satellite carries three coils. The currents set the direction and strength of the force between them.</figcaption>
+</figure>
+  </article>
+  <article class="side job">
+    <div><h3>Optimal control for EMFF using AMFF that respects safety limits</h3>
+    <p>I developed a control strategy that achieves formation while enforcing relative distance (collision), speed, and power constraints by combining an optimal control with control barrier functions.</p>
+    <p class="tools">Control barrier functions, LQR, MATLAB, Python</p>
+    <a class="btn" href="safe-control.html">How it works</a></div>
+    <figure>
+  <div class="clip"><video src="media/four-satellites.mp4" poster="media/four-satellites.jpg" width="1000" height="1096" aria-label="Simulation of four satellites swapping places without entering each other’s safety zones" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Simulation: four satellites swap places diagonally. Spheres may touch but not overlap.</figcaption>
+</figure>
+  </article>
+</div></section>
+<section class="band wash"><div class="wrap">
+  <h2>Robotics and automation projects</h2>
+  <div class="more">
+    <article><svg viewBox="0 0 320 200" role="img" aria-label="Drawing of a three-joint arm with springs at its joints"><g fill="none" stroke="#10131a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 180H300"/><path d="M52 180l10-26h36l10 26z" fill="#dfe7fb"/><path d="M80 146L132 72L212 92L262 48" stroke-width="20"/><path d="M80 146L132 72L212 92L262 48" stroke="#dfe7fb" stroke-width="15"/><g fill="#1431b4"><circle cx="80" cy="146" r="13"/><circle cx="132" cy="72" r="12"/><circle cx="212" cy="92" r="11"/></g><path d="M254 40l14-12m-6 26l18-4"/><g stroke="#c0121f" stroke-width="3" stroke-dasharray="9 5"><circle cx="80" cy="146" r="21"/><circle cx="132" cy="72" r="20"/><circle cx="212" cy="92" r="19"/></g></g></svg><h3>Reinforcement learning for a series elastic arm</h3><p>Simulated a 3-degree-of-freedom arm with springs in its joints, and trained DDPG and PPO policies to set the joint torques. Group project with Landon Clark and Huitao Guan.</p><p class="tools">Python, PyBullet, TensorFlow. <a href="https://github.com/landonclark97/ME699_RMC/tree/main/sea_controller">Code on GitHub</a></p></article>
+    <article><svg viewBox="0 0 320 200" role="img" aria-label="Drawing of a robot arm carrying a block along a curved path"><g fill="none" stroke="#10131a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 180H306"/><path d="M46 180v-18h52v18z" fill="#dfe7fb"/><path d="M72 154V112L136 54L206 80L232 112" stroke-width="20"/><path d="M72 154V112L136 54L206 80L232 112" stroke="#dfe7fb" stroke-width="15"/><g fill="#1431b4"><circle cx="72" cy="150" r="10"/><circle cx="72" cy="112" r="12"/><circle cx="136" cy="54" r="12"/><circle cx="206" cy="80" r="9"/></g><path d="M222 118h22m-22 0v12m22-12v12"/><rect x="223" y="124" width="20" height="18" fill="#c0121f"/><path d="M128 170C136 108 178 120 233 146S284 150 288 166" stroke="#c0121f" stroke-dasharray="3 7"/><rect x="119" y="162" width="18" height="18"/></g></svg><h3>Pick-and-place with a 6-DOF arm</h3><p>Generated joint angle and position trajectories for a 6-degree-of-freedom arm, then simulated it picking up an object and carrying it along the planned path.</p><p class="tools">MATLAB, kinematics, trajectory generation</p></article>
+    <article><svg viewBox="0 0 320 200" role="img" aria-label="Drawing of three machines on a line, one being serviced"><g fill="none" stroke="#10131a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 152H308M12 166H308"/><g fill="#fff"><circle cx="40" cy="159" r="6"/><circle cx="100" cy="159" r="6"/><circle cx="160" cy="159" r="6"/><circle cx="220" cy="159" r="6"/><circle cx="280" cy="159" r="6"/></g><g fill="#dfe7fb"><path d="M30 140V74h62v66zM129 140V74h62v66zM228 140V74h62v66z"/></g><g fill="#1431b4"><path d="M40 86h42v20H40zM238 86h42v20h-42z"/></g><path d="M139 86h42v20h-42z" fill="#c0121f"/><path d="M170 72l-20-22m0 0a11 11 0 1 1 8-12l-8 4 2 8zM40 122h42M139 122h42M238 122h42"/></g></svg><h3>Maintenance planning for manufacturing</h3><p>Modeled a manufacturing system whose machines wear out, to see how preventive maintenance affects total production cost.</p><p class="tools">MATLAB, discrete-time simulation</p></article>
+  </div>
+</div></section>
+<section class="band" id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <div class="pub"><time>2026</time><div><h3>Experimental Demonstration of a Decentralized Electromagnetic Formation Flying Control Using Alternating Magnetic Field Forces</h3><p>S. S. Kamat, A. Sunny, T. M. Seigler, J. B. Hoagg. <em>Aerospace Science and Technology</em>, vol. 176. <a href="https://doi.org/10.1016/j.ast.2026.112668">Journal</a>, <a href="https://arxiv.org/abs/2601.05408">arXiv</a></p></div></div>
+  <div class="pub"><time>2026</time><div><h3>Electromagnetic Formation Flying Using Alternating Magnetic Field Forces and Control Barrier Functions for State and Input Constraints</h3><p>S. S. Kamat, T. M. Seigler, J. B. Hoagg. <em>IEEE Transactions on Aerospace and Electronic Systems</em>, vol. 62, pp. 6108–6125. <a href="https://doi.org/10.1109/TAES.2026.3664815">Journal</a>, <a href="https://arxiv.org/abs/2508.18501">arXiv</a></p></div></div>
+  <div class="pub"><time>2025</time><div><h3>Electromagnetic Formation Flying with State and Input Constraints Using Alternating Magnetic Field Forces</h3><p>S. S. Kamat, T. M. Seigler, J. B. Hoagg. <em>American Control Conference</em>, pp. 1701–1706. <a href="https://doi.org/10.23919/ACC63710.2025.11108019">Paper</a>, <a href="https://arxiv.org/abs/2411.16908">arXiv</a></p></div></div>
+  <div class="pub"><time>2020</time><div><h3>Filtered-Dynamic-Inversion Control for Unknown Minimum-Phase Systems with Unknown Relative Degree</h3><p>S. S. Kamat, J. B. Hoagg. Master’s thesis, University of Kentucky. A robust control method that needs little model information, useful for noise and vibration suppression. <a href="https://uknowledge.uky.edu/me_etds/149/">Thesis</a></p></div></div>
+  <p style="margin-top:28px">In the press: <a href="https://www.newscientist.com/article/2512328-satellites-could-use-magnetic-fields-to-avoid-collisions/">New Scientist</a> (January 2026) and <a href="https://thedebrief.org/nasa-and-usaf-backed-research-reveals-the-breakthrough-propulsion-technology-that-could-propell-future-satellite-swarms/">The Debrief</a> (June 2026).</p>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Sumit Suryakant Kamat. Animations on this site are my own unless credited. Contact: <a href="mailto:sumitkmt@gmail.com">sumitkmt@gmail.com</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

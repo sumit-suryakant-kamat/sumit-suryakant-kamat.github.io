@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Magnetic formation testbed</title>
+<meta name="description" content="A ground testbed and embedded controller for electromagnetic satellite formation flying.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=STIX+Two+Text:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Sumit Suryakant Kamat</a>
+  <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <h1 style="max-width:20ch;margin-bottom:.5em">Three satellites, held in formation by magnetic forces</h1>
+  <p class="lead">A ground testbed and embedded controller for electromagnetic formation flying, developed during my Ph.D. at the University of Kentucky.</p>
+  <figure style="margin-top:clamp(24px,4vw,44px)"><img src="media/testbed-photo.jpg" width="1920" height="610" alt="Three coil-carrying units on linear air tracks in the lab, with orange air blowers behind them" style="width:100%">
+  <figcaption>The testbed during a three-satellite experiment. Each unit carries a coil, its electronics, and an Arduino Due. The orange blowers supply air so the units float on the tracks.</figcaption></figure>
+</div></section>
+<section class="band wash" style="padding-top:clamp(32px,5vw,56px)"><div class="wrap">
+  <style>.set{margin-top:clamp(40px,5vw,64px)}.set h3{font-size:clamp(1.35rem,2.4vw,1.7rem);margin-bottom:.5em}.set p{margin-bottom:1.3em}</style>
+  <h2 style="margin-bottom:.5em">Three experiments, each with its simulation</h2>
+  <p>Satellite 1 is in the middle, with satellite 2 on its left and satellite 3 on its right. The clips are redrawn from the experiment and simulation data at 6× speed, with the center of mass held fixed.</p>
+  <article class="set">
+    <h3>Repulsion on both sides</h3>
+    <p>Satellite 1 pushes both neighbors away, to target distances of 0.42 m and 0.45 m.</p>
+    <div class="two">
+      <figure>
+  <div class="clip"><video src="media/three-repel.mp4" poster="media/three-repel.jpg" width="1200" height="562" aria-label="Experiment: satellites 2 and 3 move away from satellite 1" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="exp">Experiment: both neighbors are pushed outward and settle at the target distances.</figcaption>
+</figure>
+      <figure>
+  <div class="clip"><video src="media/three-repel-simulation.mp4" poster="media/three-repel-simulation.jpg" width="1200" height="560" aria-label="Simulation: satellites 2 and 3 move away from satellite 1" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="sim">Simulation: the same maneuver, with more oscillation before it settles.</figcaption>
+</figure>
+    </div>
+  </article>
+  <article class="set">
+    <h3>Attraction on both sides</h3>
+    <p>Satellite 1 pulls both neighbors closer, to target distances of 0.35 m and 0.38 m.</p>
+    <div class="two">
+      <figure>
+  <div class="clip"><video src="media/three-attract.mp4" poster="media/three-attract.jpg" width="1200" height="562" aria-label="Experiment: satellites 2 and 3 move toward satellite 1" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="exp">Experiment: both neighbors are pulled inward, and the overshoot dies out quickly.</figcaption>
+</figure>
+      <figure>
+  <div class="clip"><video src="media/three-attract-simulation.mp4" poster="media/three-attract-simulation.jpg" width="1200" height="562" aria-label="Simulation: satellites 2 and 3 move toward satellite 1" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="sim">Simulation: the same maneuver, with an overshoot that oscillates for longer.</figcaption>
+</figure>
+    </div>
+  </article>
+  <article class="set">
+    <h3>Attraction and repulsion at the same time</h3>
+    <p>Satellite 1 pulls satellite 2 closer, to 0.38 m, while pushing satellite 3 away, to 0.45 m. It does this by using a different current frequency for each neighbor.</p>
+    <div class="two">
+      <figure>
+  <div class="clip"><video src="media/three-mixed-experiment.mp4" poster="media/three-mixed-experiment.jpg" width="1200" height="576" aria-label="Experiment: satellite 2 moves closer while satellite 3 moves away" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="exp">Experiment: satellite 2 is attracted and satellite 3 is repelled.</figcaption>
+</figure>
+      <figure>
+  <div class="clip"><video src="media/three-mixed-simulation.mp4" poster="media/three-mixed-simulation.jpg" width="1200" height="576" aria-label="Simulation: satellite 2 moves closer while satellite 3 moves away" muted loop playsinline preload="metadata"></video></div>
+  <figcaption class="sim">Simulation: the same maneuver, reaching the same target distances.</figcaption>
+</figure>
+    </div>
+  </article>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>The problem</h2>
+  <div class="two"><p>With only two satellites, magnetic control is fairly direct. Add a third and every coil affects every other coil, so a force meant for one neighbor disturbs the rest.</p>
+  <p>The method we used gives each pair of satellites its own frequency. Over time, satellites that don’t share a frequency exert almost no average force on each other, so each pair can be controlled separately.</p></div>
+  <h2 style="margin:1.4em 0 .7em">My contributions</h2>
+  <ul><li>Developed the one-dimensional testbed, where each unit floats on air tracks so it moves with very little friction</li><li>Programmed the decentralized controller in C/C++ on Arduino Due microcontrollers, so each unit uses only measurements of its neighbors</li><li>Added Kalman filtering, current limits, and integral action to cope with real sensors and amplifiers</li><li>Measured the coil parameters and sensor noise, and used them to build a MATLAB simulation of the testbed</li></ul>
+  <p>Ajin Sunny designed the power electronics and the initial testbed, which I then developed further. The work was advised by Dr. Jesse B. Hoagg and Dr. T. Michael Seigler.</p>
+</div></section>
+<section class="band blue"><div class="wrap">
+  <h2>Results</h2>
+  <style>.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.num b{display:block;font:600 clamp(2.2rem,5vw,3.6rem)/1.1 "STIX Two Text",Georgia,serif}@media(max-width:760px){.num{grid-template-columns:minmax(0,1fr)}}</style>
+  <div class="num"><p><b>3 satellites</b>To our knowledge, the first demonstration of this method with three</p><p><b>Under 30 s</b>to settle into a new formation</p><p><b>Under 1 mm</b>average steady-state position error, with a maximum under 1 cm</p></div>
+  <div class="btns" style="margin-top:32px"><a class="btn main" href="https://doi.org/10.1016/j.ast.2026.112668">Read the paper</a><a class="btn" href="https://arxiv.org/abs/2601.05408">arXiv</a><a class="btn" href="safe-control.html">Next: safe optimal control</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Sumit Suryakant Kamat. Animations on this site are my own unless credited. Contact: <a href="mailto:sumitkmt@gmail.com">sumitkmt@gmail.com</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

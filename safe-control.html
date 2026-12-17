@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Safe optimal control</title>
+<meta name="description" content="Optimal control of satellite formations with collision, speed and power limits.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=STIX+Two+Text:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Sumit Suryakant Kamat</a>
+  <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <h1 style="max-width:20ch;margin-bottom:.5em">Optimal control that avoids collisions</h1>
+  <p class="lead">A control method that keeps satellites apart, limits their speed, and limits the coil currents so that no satellite exceeds its apparent power limit.</p>
+</div></section>
+<section class="band wash" style="padding-top:clamp(32px,5vw,56px)"><div class="wrap">
+  <h2>What the safety limits change</h2>
+  <div class="two">
+    <figure>
+  <div class="clip"><video src="media/without-constraints.mp4" poster="media/without-constraints.jpg" width="900" height="834" aria-label="Simulation: satellites move in straight lines and their safety zones overlap" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Without safety limits, the outer satellites head straight for the middle one and their safety zones overlap.</figcaption>
+</figure>
+    <figure>
+  <div class="clip"><video src="media/with-constraints.mp4" poster="media/with-constraints.jpg" width="900" height="986" aria-label="Simulation: satellites curve around each other and stay apart" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>With safety limits, they curve around it and still reach their targets.</figcaption>
+</figure>
+  </div>
+  <p style="margin-top:20px">Both are simulations of three satellites in deep space. Satellites 2 and 3 must swap sides around satellite 1.</p>
+</div></section>
+<section class="band"><div class="wrap side">
+  <div><h2 style="margin-bottom:.7em">How it works</h2>
+  <p>The starting point is a linear quadratic regulator (LQR), which gives a good formation maneuver but knows nothing about collisions or power.</p>
+  <p>I combined the limits on separation, speed, and power into one control barrier function: a single value that stays positive as long as the formation is safe. The controller follows the LQR when it can, and makes the smallest change needed when a limit gets close.</p>
+  <p>The result is a formula, so no optimization solver has to run on board.</p>
+  <h2 style="margin:1.2em 0 .6em">Where it falls short</h2>
+  <p>This version needs the state of the whole formation, and it reacts to limits as they approach without planning far ahead.</p></div>
+  <figure>
+  <div class="clip"><video src="media/four-satellites.mp4" poster="media/four-satellites.jpg" width="1000" height="1096" aria-label="Simulation of four satellites swapping places without entering each other’s safety zones" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Four satellites swap places diagonally. Each sphere has a 1 m radius, so touching spheres mean two satellites are at the 2 m minimum.</figcaption>
+</figure>
+</div></section>
+<section class="band wash"><div class="wrap">
+  <h2 style="margin-bottom:.5em">Examples in low Earth orbit</h2>
+  <p style="margin-bottom:1.8em">Here the satellites also have to handle Earth’s gravity. Both simulations use a circular orbit at 500 km. The upper plot shows the satellites relative to their center of mass, and the lower one shows the formation, magnified, going around Earth.</p>
+  <div class="two">
+    <figure>
+  <div class="clip"><video src="media/leo-two-satellites.mp4" poster="media/leo-two-satellites.jpg" width="1000" height="1096" aria-label="Simulation of two satellites swapping positions while orbiting Earth" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Two satellites swap positions. This one maneuver runs into all three limits: power first, then speed, then distance.</figcaption>
+</figure>
+    <figure>
+  <div class="clip"><video src="media/leo-three-satellites.mp4" poster="media/leo-three-satellites.jpg" width="1000" height="1096" aria-label="Simulation of three satellites changing their spacing while orbiting Earth" muted loop playsinline preload="metadata"></video></div>
+  <figcaption>Three satellites switch spacing every four hours, with the outer ones moving between 4 m and 2.5 m from the middle one. Power is the limit that matters here.</figcaption>
+</figure>
+  </div>
+</div></section>
+<section class="band blue"><div class="wrap">
+  <h2>Tested in four simulated scenarios</h2>
+  <p>Two in deep space and two in low Earth orbit. Every separation, speed, and power limit was met in all four.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn main" href="https://doi.org/10.1109/TAES.2026.3664815">Read the paper</a><a class="btn" href="https://arxiv.org/abs/2508.18501">arXiv</a><a class="btn" href="testbed.html">See the hardware testbed</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Sumit Suryakant Kamat. Animations on this site are my own unless credited. Contact: <a href="mailto:sumitkmt@gmail.com">sumitkmt@gmail.com</a></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
